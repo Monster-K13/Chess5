@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess recap: your last 25 games</title>
+  <meta name="description" content="Enter a chess.com username to see your biggest win, best-played game, brilliant moves and fastest checkmate from your last 25 games.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Your last 25 chess games, replayed by an engine</h1>
+    <p class="lede">Enter a chess.com username. The analysis runs in your browser with Stockfish, so nothing is uploaded anywhere.</p>
+
+    <form id="form" class="form" autocomplete="off">
+      <label class="field grow">
+        <span>chess.com username</span>
+        <input id="user" name="user" type="text" required spellcheck="false" autocapitalize="none" placeholder="e.g. hikaru">
+      </label>
+      <label class="field">
+        <span>Games</span>
+        <select id="type">
+          <option value="all">All time controls</option>
+          <option value="rapid">Rapid</option>
+          <option value="blitz">Blitz</option>
+          <option value="bullet">Bullet</option>
+          <option value="daily">Daily</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Engine depth</span>
+        <select id="depth">
+          <option value="quick">Quick (about 1 to 2 min)</option>
+          <option value="standard" selected>Standard (about 3 to 5 min)</option>
+          <option value="thorough">Thorough (10+ min)</option>
+        </select>
+      </label>
+      <button type="submit" class="go">Make my recap</button>
+    </form>
+
+    <div id="statusbar" class="statusbar" hidden>
+      <progress id="progress" max="100" value="0"></progress>
+      <p id="status" role="status"></p>
+    </div>
+  </header>
+
+  <main id="recap" hidden>
+    <p id="summary" class="summary"></p>
+    <div class="grid">
+      <article class="card" id="card-rating" aria-live="polite"></article>
+      <article class="card" id="card-accuracy" aria-live="polite"></article>
+      <article class="card" id="card-brilliant" aria-live="polite"></article>
+      <article class="card" id="card-mate" aria-live="polite"></article>
+    </div>
+    <div class="actions"><button id="copy" class="ghost">Copy recap as text</button></div>
+    <p class="fine">Accuracy uses the same win-probability curve as Lichess, so it will not match chess.com's number exactly. A brilliant move here means a real material sacrifice that the engine still rates as sound. It is a close cousin of chess.com's rule, not a copy.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script>window.Chess || document.write('<script src="https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.js"><\/script>')</script>
+  <script src="board.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
